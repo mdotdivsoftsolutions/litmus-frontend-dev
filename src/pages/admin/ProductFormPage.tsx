@@ -74,7 +74,7 @@ export default function ProductFormPage() {
  }, [productData]);
 
  const saveMutation = useMutation({
- mutationFn: (data: ProductFormData) => isEditing ? productApi.updateProduct(id!, data as Record<string, unknown>) : productApi.createProduct(data as Record<string, unknown>),
+ mutationFn: (data: ProductFormData) => isEditing ? productApi.updateProduct(id!, data as unknown as Record<string, unknown>) : productApi.createProduct(data as unknown as Record<string, unknown>),
  onSuccess: () => {
  toast.success(isEditing ?"Product updated successfully!":"Product created successfully!");
  queryClient.invalidateQueries({ queryKey: ["adminProducts"] });
