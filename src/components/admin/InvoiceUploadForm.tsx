@@ -46,12 +46,17 @@ export function InvoiceUploadForm({
   const pickFile = (selected?: File | null) => {
     setError(null);
     if (!selected) return;
+    // Mobile pickers (WhatsApp, Drive, cloud apps) can hand over an empty file when it isn't stored on the device.
+    if (selected.size === 0) {
+      setError("This file couldn't be read (0 bytes). Download/save it to your device first, then pick it from Files or Downloads.");
+      return;
+    }
     if (!ACCEPTED_TYPES.includes(selected.type)) {
       setError("Only PDF, PNG, JPG or WebP files are allowed.");
       return;
     }
     if (selected.size > INVOICE_MAX_BYTES) {
-      setError("Invoice file must be 10 MB or smaller.");
+      setError("Invoice file must be 1 MB or smaller.");
       return;
     }
     setFile(selected);
@@ -106,7 +111,7 @@ export function InvoiceUploadForm({
         ) : (
           <>
             <p className="text-sm font-semibold text-slate-800">Click or drop the invoice here</p>
-            <p className="text-xs text-slate-500">PDF, PNG, JPG or WebP · max 10 MB</p>
+            <p className="text-xs text-slate-500">PDF, PNG, JPG or WebP · max 1 MB</p>
           </>
         )}
         <input
