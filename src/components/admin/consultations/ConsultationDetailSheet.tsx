@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Mail, MessageSquare, Phone, Trash2, User, XCircle } from "lucide-react";
+import { Calendar as CalendarIcon, Mail, MessageSquare, Phone, StickyNote, Trash2, User, XCircle } from "lucide-react";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,13 @@ interface ConsultationDetailSheetProps {
   isUpdating: boolean;
   onStatusChange: (status: string) => void;
   onNotConverted: () => void;
+  onEditRemarks: () => void;
   onDelete: () => void;
+}
+
+function updaterName(u: any): string {
+  if (!u || typeof u !== "object") return "";
+  return [u.firstName, u.lastName].filter(Boolean).join(" ") || u.email || "";
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -35,6 +41,7 @@ export function ConsultationDetailSheet({
   isUpdating,
   onStatusChange,
   onNotConverted,
+  onEditRemarks,
   onDelete,
 }: ConsultationDetailSheetProps) {
   return (
@@ -109,6 +116,27 @@ export function ConsultationDetailSheet({
                   {canManage && (
                     <button type="button" className="text-[11px] font-semibold text-rose-700 hover:underline" onClick={onNotConverted}>
                       Edit reason
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {(c.remarks || canManage) && (
+                <div className="p-3.5 rounded-lg bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+                  <span className="text-[11px] font-semibold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <StickyNote className="h-3.5 w-3.5" />
+                    Staff Remarks
+                  </span>
+                  <p className="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">{c.remarks || "No remarks yet"}</p>
+                  {c.remarks && c.remarksUpdatedAt && (
+                    <p className="text-[11px] text-slate-500">
+                      Updated {format(new Date(c.remarksUpdatedAt), "MMM d, yyyy · h:mm a")}
+                      {updaterName(c.remarksUpdatedBy) && ` by ${updaterName(c.remarksUpdatedBy)}`}
+                    </p>
+                  )}
+                  {canManage && (
+                    <button type="button" className="text-[11px] font-semibold text-indigo-700 hover:underline" onClick={onEditRemarks}>
+                      {c.remarks ? "Edit remarks" : "Add remarks"}
                     </button>
                   )}
                 </div>

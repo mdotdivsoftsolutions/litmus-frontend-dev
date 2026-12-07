@@ -26,6 +26,9 @@ export const consultationApi = {
   getConsultations: (params?: ConsultationParams) => apiClient.get('/consultations', { params }),
   updateStatus: (id: string, status: string, reason?: string) =>
     apiClient.patch(`/consultations/${id}/status`, { status, reason }),
+  /** Save (or clear, with empty text) the internal staff remark. */
+  updateRemarks: (id: string, remarks: string) =>
+    apiClient.patch(`/consultations/${id}/remarks`, { remarks }),
   /** Super admin only. */
   deleteConsultation: (id: string) => apiClient.delete(`/consultations/${id}`),
 };

@@ -26,7 +26,8 @@ import {
   ExternalLink,
   BadgeCheck,
   XCircle,
-  Trash2
+  Trash2,
+  StickyNote,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -42,6 +43,7 @@ import { DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { ConsultationDetailSheet } from "@/components/admin/consultations/ConsultationDetailSheet";
 import { NotConvertedDialog } from "@/components/admin/consultations/NotConvertedDialog";
+import { RemarksDialog } from "@/components/admin/consultations/RemarksDialog";
 import { ConsultationStatusBadge } from "@/components/admin/consultations/consultationStatus";
 
 const ITEMS_PER_PAGE = 10;
@@ -50,6 +52,7 @@ export default function AdminConsultations() {
   const queryClient = useQueryClient();
   const [selectedConsultation, setSelectedConsultation] = useState<any>(null);
   const [notConvertedTarget, setNotConvertedTarget] = useState<any>(null);
+  const [remarksTarget, setRemarksTarget] = useState<any>(null);
   const [deleteTarget, setDeleteTarget] = useState<any>(null);
   const { isAdmin, can } = useCurrentUser();
   const canManage = can("MANAGE_CONSULTATIONS");
@@ -462,6 +465,10 @@ export default function AdminConsultations() {
                             <DropdownMenuItem onClick={() => setNotConvertedTarget(consultation)}>
                               <XCircle className="mr-2 h-4 w-4 text-rose-500" /> Mark Not Converted
                             </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => setRemarksTarget(consultation)}>
+                              <StickyNote className="mr-2 h-4 w-4 text-indigo-500" /> Remarks
+                            </DropdownMenuItem>
                           </>
                         )}
                         {isAdmin && (
@@ -527,6 +534,7 @@ export default function AdminConsultations() {
         isUpdating={updateStatusMutation.isPending}
         onStatusChange={(status) => updateStatusMutation.mutate({ id: selectedConsultation._id, status })}
         onNotConverted={() => setNotConvertedTarget(selectedConsultation)}
+        onEditRemarks={() => setRemarksTarget(selectedConsultation)}
         onDelete={() => setDeleteTarget(selectedConsultation)}
       />
 
@@ -541,6 +549,14 @@ export default function AdminConsultations() {
             { id: notConvertedTarget._id, status: "Not Converted", reason },
             { onSuccess: () => setNotConvertedTarget(null) }
           )
+        }
+      />
+
+      <RemarksDialog
+        consultation={remarksTarget}
+        onClose={() => setRemarksTarget(null)}
+        onSaved={(updated) =>
+          updated?._id && setSelectedConsultation((prev: any) => (prev && prev._id === updated._id ? updated : prev))
         }
       />
 
