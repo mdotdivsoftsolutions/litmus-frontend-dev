@@ -16,7 +16,12 @@ interface InvoiceDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const errorMessage = (err: any, fallback: string) => err?.response?.data?.message || fallback;
+const errorMessage = (err: any, fallback: string) => {
+  if (err?.response?.data?.message) return err.response.data.message;
+  // No server response: connection dropped or the device couldn't read the selected file.
+  if (err && !err.response) return `${fallback} Check your connection, or save the file to your device and pick it again.`;
+  return fallback;
+};
 
 const formatDate = (value?: string | null) =>
   value ? new Date(value).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";

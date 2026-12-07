@@ -125,6 +125,7 @@ export default function UserDetailsPage() {
   const [editForm, setEditForm] = useState({
     firstName: "",
     lastName: "",
+    email: "",
     phone: "",
     alternatePhone: "",
     companyName: "",
@@ -199,6 +200,7 @@ export default function UserDetailsPage() {
     setEditForm({
       firstName: user.firstName || "",
       lastName: user.lastName || "",
+      email: user.email || "",
       phone: user.phone || "",
       alternatePhone: user.alternatePhone || "",
       companyName: user.companyName || "",
@@ -224,6 +226,7 @@ export default function UserDetailsPage() {
     updateProfileMutation.mutate({
       firstName: editForm.firstName,
       lastName: editForm.lastName,
+      email: editForm.email.trim(),
       phone: editForm.phone,
       alternatePhone: editForm.alternatePhone,
       companyName: editForm.companyName,
@@ -1261,6 +1264,20 @@ export default function UserDetailsPage() {
                       className="h-9 text-xs mt-1"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="font-bold text-slate-700">Email Address</label>
+                  <Input
+                    type="email"
+                    value={editForm.email}
+                    onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                    className="h-9 text-xs mt-1"
+                    required
+                  />
+                  <p className="text-[10px] text-muted-foreground mt-1">
+                    The customer signs in with this email. Changing it changes their login.
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">

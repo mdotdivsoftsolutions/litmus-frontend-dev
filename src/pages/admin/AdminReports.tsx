@@ -228,7 +228,7 @@ export default function AdminReports() {
       setIsUploadingFile(true);
       setUploadProgress(0);
       try {
-        const res = await uploadApi.uploadFile(file, (p: any) => {
+        const res = await uploadApi.uploadReport(file, (p: any) => {
           if (p.total) setUploadProgress(Math.round((p.loaded * 100) / p.total));
         });
         const url = res.data?.url || res.url || res.data || res;
@@ -236,7 +236,7 @@ export default function AdminReports() {
         setIsUploadingFile(false);
         toast.success("New report document uploaded successfully");
       } catch (err: any) {
-        toast.error(err.response?.data?.message || "Failed to upload document");
+        toast.error(err.response?.data?.message || err.message || "Failed to upload document");
         setIsUploadingFile(false);
       }
     }
@@ -249,7 +249,7 @@ export default function AdminReports() {
       setNewIsUploading(true);
       setNewUploadProgress(0);
       try {
-        const res = await uploadApi.uploadFile(file, (p: any) => {
+        const res = await uploadApi.uploadReport(file, (p: any) => {
           if (p.total) setNewUploadProgress(Math.round((p.loaded * 100) / p.total));
         });
         const url = res.data?.url || res.url || res.data || res;
@@ -257,7 +257,7 @@ export default function AdminReports() {
         setNewIsUploading(false);
         toast.success("Document uploaded successfully");
       } catch (err: any) {
-        toast.error(err.response?.data?.message || "Failed to upload document");
+        toast.error(err.response?.data?.message || err.message || "Failed to upload document");
         setNewIsUploading(false);
       }
     }
@@ -785,7 +785,7 @@ export default function AdminReports() {
                       <Upload className="h-5 w-5" />
                     </div>
                     <p className="text-sm font-semibold text-foreground">Click to upload report document (PDF/Image)</p>
-                    <p className="text-xs text-muted-foreground">Supported: PDF, PNG, JPG (Max 50MB)</p>
+                    <p className="text-xs text-muted-foreground">Supported: PDF, PNG, JPG (Max 2MB)</p>
                   </div>
                 )}
               </div>

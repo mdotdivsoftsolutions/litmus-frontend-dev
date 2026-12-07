@@ -11,7 +11,7 @@ export interface BookingInvoiceSummary {
 }
 
 /** Mirrors backend limits in bookingInvoice.service.ts */
-export const INVOICE_MAX_BYTES = 10 * 1024 * 1024;
+export const INVOICE_MAX_BYTES = 1 * 1024 * 1024; // 1 MB — keep in sync with backend
 export const INVOICE_ACCEPT = 'application/pdf,image/png,image/jpeg,image/webp';
 export const INVOICE_NUMBER_PATTERN = /^[A-Za-z0-9/_\-.#]{1,50}$/;
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { adminApi } from "@/lib/api/admin";
+import { uploadApi } from "@/lib/api/uploadApi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -200,7 +201,7 @@ export default function AdminBookingDetails() {
 
     try {
       setIsUploading(true);
-      const res = await adminApi.uploadFile(file);
+      const res = await uploadApi.uploadReport(file);
       const fileUrl = res.url || res.data?.url || res.fileUrl;
       if (fileUrl) {
         const updated = [...reportFiles, fileUrl];
@@ -210,7 +211,7 @@ export default function AdminBookingDetails() {
         toast.error("Upload failed: No file URL returned");
       }
     } catch (err: any) {
-      toast.error(err.response?.data?.message || "Failed to upload file");
+      toast.error(err.response?.data?.message || err.message || "Failed to upload file");
     } finally {
       setIsUploading(false);
       e.target.value = "";
@@ -1402,7 +1403,7 @@ export default function AdminBookingDetails() {
                 {isUploading ? <Loader2 className="h-4 w-4 animate-spin text-primary" /> : <Upload className="h-4 w-4 text-primary" />}
                 {isUploading ? "Uploading file..." : "Upload New Report Document"}
               </label>
-              <span className="text-[11px] text-muted-foreground">PDF, DOC, PNG, JPG (Max 25MB)</span>
+              <span className="text-[11px] text-muted-foreground">PDF, DOC, PNG, JPG (Max 2MB)</span>
             </div>
           </div>
 
