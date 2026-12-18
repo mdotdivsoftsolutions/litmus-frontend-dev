@@ -146,6 +146,7 @@ export function useAssistedBooking() {
       toast.success(`Booking ${res?.data?.orderCode || ""} created`.trim());
       queryClient.invalidateQueries({ queryKey: ["adminBookings"] });
       queryClient.invalidateQueries({ queryKey: ["adminPayments"] });
+      queryClient.invalidateQueries({ queryKey: ["adminStats"] });
       navigate(res?.data?._id ? `/admin/bookings/${res.data._id}` : "/admin/bookings");
     },
     onError: (err: any) => toast.error(err?.response?.data?.message || "Failed to create booking"),

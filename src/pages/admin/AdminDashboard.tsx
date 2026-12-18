@@ -121,6 +121,8 @@ export default function AdminDashboard() {
 
   // Real calculated live revenue from payments and bookings
   const calculatedRevenue = useMemo(() => {
+    // Server total follows each booking's payment status, so bookings marked paid by hand count too.
+    if (typeof rawStats.totalRevenue === "number") return rawStats.totalRevenue;
     if (rawPayments.length > 0) {
       const successfulPayments = rawPayments.filter((p: any) => 
         p.status === "SUCCESS" || p.status === "COMPLETED" || p.status === "PAID"
