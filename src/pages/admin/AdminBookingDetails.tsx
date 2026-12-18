@@ -138,6 +138,8 @@ export default function AdminBookingDetails() {
     onSuccess: () => {
       toast.success("Booking status & process updated successfully");
       queryClient.invalidateQueries({ queryKey: ["adminBookings"] });
+      queryClient.invalidateQueries({ queryKey: ["adminStats"] });
+      queryClient.invalidateQueries({ queryKey: ["adminPayments"] });
     },
     onError: (err: any) => toast.error(err.response?.data?.message || "Failed to update booking status")
   });
